@@ -8,6 +8,13 @@ slug: /swiftui/release-notes
 
 Catalog and per-pattern versions use semver (MAJOR.MINOR.PATCH). Catalog revisions are dated. Each release lists changes by pattern.
 
+## 0.8.1 — 2026-12-08
+
+**The link Golden Patterns no longer force-unwrap their URLs.** Both examples built each destination with `URL(string:)!`, which crashes if the string is not a valid URL and which many codebases ban; paramount-apple's review flagged it when the patterns were copied in. Each `Link` now sits inside `if let`, so an agent copying the example writes no force unwrap. No requirement changes.
+
+- **Link (Standalone) → 0.1.3** — The three example links unwrap their URLs with `if let`.
+- **Link (Inline) → 0.1.3** — The standalone alternative link unwraps its URL with `if let`.
+
 ## 0.8.0 — 2026-11-10
 
 **New Foundations rule for an iOS 18 crash.** On iOS 18, an `@AccessibilityFocusState` binding left on a view that is hidden from accessibility but still mounted sends the hosting view into an endless layout loop: VoiceOver focus jumps to the status bar and the app stops responding. Hanna Horobchenko found it in paramount-apple (A11Y-2723) and proposed the rule.
