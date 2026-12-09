@@ -1,6 +1,6 @@
 # Android device validation list
 
-Assumptions in merged `android/compose` patterns that only a device running TalkBack can settle. Each one was reasoned from the Compose and Material sources, which show what Compose reports to accessibility services but not what TalkBack says aloud. The list is worked through in the sample app built once the catalog is written. Add an item whenever a pattern is written on an assumption like these, and record the result here when it is checked.
+Assumptions in merged `android/compose` and `android/compose-tv` patterns that only a device running TalkBack can settle. Each one was reasoned from the Compose and Material sources, which show what Compose reports to accessibility services but not what TalkBack says aloud. The list is worked through in the sample app built once the catalog is written. Add an item whenever a pattern is written on an assumption like these, and record the result here when it is checked.
 
 Run each check with TalkBack on, and repeat the focus checks with a hardware keyboard. Note the Android version, TalkBack version, and Compose and Material versions the sample app was built against.
 
@@ -136,3 +136,4 @@ The TV Foundations were written from device testing rather than from source alon
 | TV-06 | Does Compose send a focus event for an item that was entirely off screen before the D-pad move? | `tv.focus-after-scroll` | checked on Google TV with Compose UI 1.12.1: no. The frame-by-frame resync is not yet checked on a device. Open on VoiceView |
 | TV-07 | Is a non-focusable panel that restates the focused item read again when its text changes? | `tv.focusable-content` | checked on Fire OS 6: yes, VoiceView speaks it without a live region |
 | TV-08 | Does a group-name prefix computed in Compose arrive before the item's focus announcement? | `tv.group-names` | open. Checked only in a View-based list, where a global focus-change listener fires before the focus event is read |
+| TV-09 | Does TalkBack on Google TV say a `selectable` item's state twice when its label also carries it? | `tv.state-in-label` | open |

@@ -34,6 +34,10 @@ patterns/                            ← corpus (source of truth)
     global/global_rules.md           ← Foundations
     component-gallery.md             ← generated from patterns.json (prebuild)
     release-notes.md
+  android/compose-tv/                ← LIVE stack (Compose on Android TV, Google TV, Fire TV; Foundations only, beta)
+    patterns.json                    ← machine index (generated)
+    global/global_rules.md           ← TV Foundations
+    release-notes.md
 
 website/                             ← Docusaurus site (sourced from patterns/)
   docs/

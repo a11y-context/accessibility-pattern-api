@@ -14,7 +14,7 @@ The scope statement now points TV code at the new `android/compose-tv` Foundatio
 
 Foundations change in this release:
 
-- **Scope** — The Foundations summary and introduction say that code which runs only on Android TV, Google TV, or Fire TV follows the `android/compose-tv` Foundations, rather than that TV is out of scope. Code in a module that the TV build also uses follows these rules and the TV rules wherever the two differ.
+- **Scope** — The Foundations summary and introduction say that code which runs only on Android TV, Google TV, or Fire TV follows the `android/compose-tv` Foundations, rather than that TV is out of scope. Code in a module that the TV build also uses must be correct on both builds, as the TV Foundations describe.
 
 ## 0.11.0 — 2026-11-10
 
