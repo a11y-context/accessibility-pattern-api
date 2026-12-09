@@ -30,6 +30,7 @@ const STACK_LABELS = {
   'web/react': 'Web / React',
   'ios/swiftui': 'iOS / SwiftUI',
   'android/compose': 'Android / Compose',
+  'android/compose-tv': 'Android TV / Compose',
 };
 
 // Catalog ("Components") page per stack, for the breadcrumb link. Stacks without
@@ -61,7 +62,7 @@ function useSyntheticTitle() {
  */
 function isPatternDoc(frontMatter) {
   return (
-    ['web/react', 'ios/swiftui', 'android/compose'].includes(frontMatter.stack) &&
+    ['web/react', 'ios/swiftui', 'android/compose', 'android/compose-tv'].includes(frontMatter.stack) &&
     Boolean(frontMatter.summary) &&
     !frontMatter.slug
   );

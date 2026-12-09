@@ -19,6 +19,8 @@ This corpus provides prescriptive, production-ready accessibility patterns for J
 | [Foundations](./compose/global/global_rules.md) | Baseline accessibility rules applied across all Compose UI work |
 | [Components](./compose/component-gallery.md) | Eighteen patterns published. The taxonomy that governs which patterns exist, and what each is called, is settled |
 | [Release Notes](./compose/release-notes.md) | Catalog revisions and per-pattern versions |
+| [TV Foundations](./compose-tv/global/global_rules.md) | Rules for Compose UI on Android TV, Google TV, and Fire TV, where the screen reader follows D-pad focus. No TV component patterns yet |
+| [TV Release Notes](./compose-tv/release-notes.md) | Catalog revisions for the TV stack |
 
 ## How to use these patterns
 

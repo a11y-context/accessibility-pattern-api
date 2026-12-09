@@ -40,6 +40,14 @@ const patternsJson = JSON.parse(fs.readFileSync(patternsPath, 'utf8'));
 
 // ── 2. Diagnostic logging (visible in Vercel build logs) ─────────────────────
 
+// The TV stack (android/compose-tv) lives beside Compose under the same plugin
+// root, so its doc IDs carry a "compose-tv/" prefix. It ships Foundations only
+// for now; its catalog revision comes from its own generated patterns.json.
+const tvPatternsPath = path.resolve(__dirname, '../patterns/android/compose-tv/patterns.json');
+const tvCatalogRevision = fs.existsSync(tvPatternsPath)
+  ? JSON.parse(fs.readFileSync(tvPatternsPath, 'utf8')).catalog_revision
+  : null;
+
 console.log(`[sidebars-android] Loaded: ${patternsPath}`);
 console.log(`[sidebars-android] Patterns: ${patternsJson.patterns.length} loaded`);
 
@@ -116,6 +124,28 @@ const sidebars = {
       id: 'compose/release-notes',
       label: 'Release Notes',
     },
+    ...(tvCatalogRevision
+      ? [
+          {
+            type: 'html',
+            value:
+              `Compose for TV<span class="a11y-sidebar-version">v${tvCatalogRevision}</span>`,
+            className: 'a11y-sidebar-platform',
+            defaultStyle: true,
+          },
+          {
+            type: 'doc',
+            // compose-tv/global/global_rules.md → compose-tv/global/global_ruleset.baseline
+            id: 'compose-tv/global/global_ruleset.baseline',
+            label: 'TV Foundations',
+          },
+          {
+            type: 'doc',
+            id: 'compose-tv/release-notes',
+            label: 'TV Release Notes',
+          },
+        ]
+      : []),
   ],
 };
 

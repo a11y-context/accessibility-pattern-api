@@ -31,6 +31,7 @@ STACKS=(
   "web/react:web-react"
   "ios/swiftui:ios-swiftui"
   "android/compose:android-compose"
+  "android/compose-tv:android-compose-tv"
 )
 
 CORPUS_ROOT="${GITHUB_WORKSPACE:-$(pwd)}/patterns"

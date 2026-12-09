@@ -121,3 +121,18 @@ A `DropdownMenu` popup is focusable and arrow keys move between items, but nothi
 ### V-12: A text field's error message
 
 When `isError` is true, Material's `TextField` applies `error()` with a generic default string on its inner `BasicTextField`. `text-field.basic` assumes a caller's `error("...")` set through `Modifier.semantics` on the `TextField` wins, since the default merge policy keeps the ancestor's value, but the two sit on different nodes. Check which message TalkBack reads. If Material's wins, the message moves into the field's label instead.
+
+## TV (`android/compose-tv`)
+
+The TV Foundations were written from device testing rather than from source alone, so most items below are already checked. Each records the devices it was checked on. Fire TV runs Amazon VoiceView, which writes nothing to logcat about what it says, so its results come from a person listening, with `uiautomator dump` to confirm the label it read.
+
+| ID | Question | Relied on by | Status |
+|---|---|---|---|
+| TV-01 | Do the TV readers reach a node that cannot take D-pad focus, including a heading? | `tv.focusable-content`, `tv.group-names` | checked: no, on Fire TV Stick 4K (Fire OS 6, VoiceView) and Chromecast with Google TV (Android 14, TalkBack 14.2) |
+| TV-02 | Does VoiceView read `stateDescription`? | `tv.state-in-label` | checked: no, on Fire OS 6 and 7, by an A/B build; open on Fire OS 8 (API 30) |
+| TV-03 | Does a merged node with a role and children say its role and activation hint? | `tv.childless-roles` | checked: TalkBack on Google TV says both; VoiceView says neither; both say them once the node is childless |
+| TV-04 | Does an item activated only by a key handler work with TalkBack on? | `tv.activation` | checked on Google TV: no; TalkBack consumes the center key and sends the click action. Open on VoiceView |
+| TV-05 | Does VoiceView read `paneTitle`, and does the pane event disturb the first focus announcement? | `tv.pane-names` | checked on Fire OS 6: not read, and the first announcement is cut off or doubled; naming the pane in the first focused label made it consistent |
+| TV-06 | Does Compose send a focus event for an item that was entirely off screen before the D-pad move? | `tv.focus-after-scroll` | checked on Google TV with Compose UI 1.12.1: no. The frame-by-frame resync is not yet checked on a device. Open on VoiceView |
+| TV-07 | Is a non-focusable panel that restates the focused item read again when its text changes? | `tv.focusable-content` | checked on Fire OS 6: yes, VoiceView speaks it without a live region |
+| TV-08 | Does a group-name prefix computed in Compose arrive before the item's focus announcement? | `tv.group-names` | open. Checked only in a View-based list, where a global focus-change listener fires before the focus event is read |

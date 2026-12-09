@@ -8,7 +8,7 @@ Every API claim below was verified against live documentation on 2026-09-17. Cla
 
 ## Scope
 
-Android mobile: phone and tablet. Compose for TV is a separate future stack value, `android/compose-tv`, and is not built here. Media components (player, captions, cast, program guide) are out of scope for this wave.
+Android mobile: phone and tablet. Compose for TV is a separate stack value, `android/compose-tv`, and is not built here. Its Foundations are published; its component patterns are not yet planned. Media components (player, captions, cast, program guide) are out of scope for this wave.
 
 Baseline is `androidx.compose.material3` 1.4.0. Golden Patterns are written against Material 3 composables, because Material components carry correct roles, states, and minimum touch targets by default and Foundation primitives carry none of them. Foundation primitives are named only where Material supplies a requirement for free and Foundation does not.
 
