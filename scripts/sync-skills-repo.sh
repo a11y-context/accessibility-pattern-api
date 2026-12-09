@@ -73,6 +73,12 @@ for entry in "${STACKS[@]}"; do
   cp "$corpus_dir/patterns.json" "$http_dir/patterns.json"
   cp "$corpus_dir/global/global_rules.md" "$local_dir/global_rules.md"
   cp "$corpus_dir/global/global_rules.md" "$http_dir/global_rules.md"
+  # The TV Foundations apply the phone Foundations by rule ID, so the TV skills
+  # bundle those as well.
+  if [[ "$stack" == "android/compose-tv" ]]; then
+    cp "$CORPUS_ROOT/android/compose/global/global_rules.md" "$local_dir/compose_global_rules.md"
+    cp "$CORPUS_ROOT/android/compose/global/global_rules.md" "$http_dir/compose_global_rules.md"
+  fi
 
   rm -rf "$local_dir/components"
   mkdir -p "$local_dir/components"
