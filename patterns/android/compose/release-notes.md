@@ -8,6 +8,14 @@ slug: /compose/release-notes
 
 Catalog and per-pattern versions use semver (MAJOR.MINOR.PATCH). Catalog revisions are dated. Each release lists changes by pattern.
 
+## 0.12.0 — 2026-12-09
+
+Corrects how the Foundations describe the TalkBack cursor. No pattern changed.
+
+Foundations change in this release:
+
+- **Focus Management** — `Modifier.semantics { focused = true }` does not move the TalkBack cursor, as the rule said. It reports a node as input-focused and moves nothing. TalkBack's cursor follows the focus event that a `FocusRequester` change sends, and Compose has no public API that moves the cursor directly.
+
 ## 0.11.0 — 2026-11-10
 
 Lessons from TalkBack testing in a production Compose app. No pattern changed.
