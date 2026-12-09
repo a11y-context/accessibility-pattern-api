@@ -15,6 +15,8 @@ The skill is the brain of every integration: it carries the invocation directive
 
 The table links the **Web / React** downloads. **Android / Compose** and **iOS / SwiftUI** ship the same four variants — see their sections below. Stacks are not interchangeable: install the one for the UI you are writing.
 
+One skill is not a pattern skill and has no retrieval variants: the [Android verification skill](#android--verification) checks a finished screen on a device instead of retrieving patterns.
+
 **HTTP and Local** are self-contained — download, unzip, done. **MCP and RAG** add a retrieval mechanism the skill points at (a server, or your vector DB), so each has an extra setup step on its own page. All four are the same brain; only the retrieval step differs.
 
 ## How to install
@@ -163,6 +165,21 @@ The brain, retrieving through the MCP server's tools with `stack: "android/compo
 The skill plus an `a11y-context.config.json` scaffold already set to the `android/compose` stack.
 
 **Needs:** the corpus indexed into your retrieval system, and the config filled in. See [Custom / Enterprise RAG](./custom).
+
+## Android / Verification
+
+One skill, no retrieval variants. It reads no patterns and writes no code: it checks on a connected device what the screen reader actually exposes and speaks. Install it alongside an Android Compose skill, not instead of one.
+
+### A11y Context — Android Verify
+
+[**Download a11y-context-android-verify.zip**](pathname:///downloads/a11y-context-android-verify.zip) · [View source](https://github.com/a11y-context/a11y-context-skills/tree/main/skills/android/verify)
+
+The agent identifies the device and screen reader, reads the accessibility tree from `uiautomator dump`, reads TalkBack's speech from its log, and reports how each finding was checked. It covers Jetpack Compose and View/XML, on phones, tablets, Android TV, Google TV, and Fire TV, with TalkBack and Amazon VoiceView.
+
+- **Safe around a running screen reader** — avoids the commands that suspend or kill it, and asks before changing device settings or app state
+- **Separates evidence** — a node in the tree, a logged utterance, and what a person heard are reported as different things
+
+**Needs:** `adb` on the agent's machine, and a device or emulator with the screen reader on. VoiceView does not log what it speaks, so on Fire TV a person listens.
 
 ## Other consumption paths
 
