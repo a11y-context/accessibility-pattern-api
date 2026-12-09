@@ -78,7 +78,7 @@ Verified, not recalled. Every item here is something a model will confidently pr
 - **`Badge` and `BadgedBox` set no semantics.** Inside a clickable host the badge's text merges as drawn, a bare number, and a dot badge contributes nothing.
 - **Material's multiple-choice `SegmentedButton` sets no role.** The single-choice segment sets `Role.RadioButton` itself; the multiple-choice one is a toggleable `Surface` with nothing, so it reports a checked state with no checkbox role until the caller adds one. Its row sets no semantics either.
 - **The standard `IconToggleButton` shows its checked state by color alone.** Its container is transparent in both states and only the icon's color changes. The outlined skin drops its border and fills its container when checked.
-- **Focus is two systems, not one.** `FocusRequester` moves keyboard and D-pad focus; `Modifier.semantics { focused = true }` moves the TalkBack cursor. iOS's `@AccessibilityFocusState` unifies both. Android does not.
+- **Focus is two systems, not one.** `FocusRequester` moves keyboard and D-pad focus, and TalkBack follows the focus event that change sends. Compose has no public API that moves the TalkBack cursor directly; `Modifier.semantics { focused = true }` only reports input focus. iOS's `@AccessibilityFocusState` unifies both. Android does not.
 
 **Vocabulary collisions specific to this platform.**
 
@@ -275,7 +275,7 @@ Four rules where the iOS Must Have cannot be restated because the platform primi
 | `global.custom-control-semantics` | `[component]` | Renamed from `custom-control-representation`, because there is no representation API to name. The rule enumerates the semantics bundle each control archetype needs: role plus `stateDescription` plus a toggle action for a toggle-like control, role plus `progressBarRangeInfo` plus `setProgress` for an adjustable one. Compose supplies the pieces, not the assembly |
 | `global.announcements` | `[component]` | A paradigm change, not a name swap. iOS fires one imperative call. Android's imperative path is deprecated as of Android 16, and the declarative replacement is split three ways: `liveRegion` for critical content, `paneTitle` for a window or pane appearing, `error()` for validation. The rule's job is choosing the right category |
 | `global.screen-announcement` | `[screen]` | Replaces `navigation-focus`. On iOS `navigationTitle` names a screen and the system moves focus on push. On Android naming a surface and moving focus are unrelated concerns with no unified guarantee, so the rule states both separately |
-| `global.focus-management` | `[layout, component]` | Designed around two focus systems where iOS has one: `FocusRequester` for keyboard and D-pad, `Modifier.semantics { focused = true }` for the TalkBack cursor. Restoring focus after a dialog closes means deciding which cursor is being restored |
+| `global.focus-management` | `[layout, component]` | Designed around two focus systems where iOS has one: `FocusRequester` for keyboard and D-pad, with the TalkBack cursor following its focus events and no public Compose API to move the cursor directly. Restoring focus after a dialog closes means deciding which cursor is being restored |
 
 ### Android-only
 

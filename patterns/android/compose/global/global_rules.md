@@ -319,7 +319,7 @@ scope: [layout, component]
 - Move input focus to a blocking error when a submission fails, so the user lands on what stopped them rather than hunting for it.
 - Leave focus where it is for anything else. Content that appears without demanding a response is announced, not focused.
 - Restore input focus to the control that opened an overlay when the overlay closes, by holding a `FocusRequester` for the trigger and requesting it on dismissal.
-- Treat input focus and the assistive-technology cursor as two systems. `FocusRequester` moves keyboard and D-pad focus; `Modifier.semantics { focused = true }` moves the TalkBack cursor. Neither moves the other.
+- Treat input focus and the assistive-technology cursor as two systems. `FocusRequester` moves keyboard and D-pad focus, and TalkBack moves its cursor to follow when that change sends a focus event. Compose has no public API that moves the TalkBack cursor directly. `Modifier.semantics { focused = true }` only reports a node as input-focused and moves neither.
 - Contain focus inside a modal surface so that keyboard traversal cannot reach the content behind it.
 
 ### Don'ts
