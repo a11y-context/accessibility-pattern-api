@@ -26,7 +26,7 @@ import {join, dirname, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const STACKS = ["web/react", "ios/swiftui", "android/compose"];
+const STACKS = ["web/react", "ios/swiftui", "android/compose", "android/compose-tv"];
 
 const argBase = process.argv.indexOf("--base");
 const BASE = argBase > -1 ? process.argv[argBase + 1] : process.env.BASE_REF || "origin/main";

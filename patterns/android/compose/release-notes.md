@@ -8,6 +8,14 @@ slug: /compose/release-notes
 
 Catalog and per-pattern versions use semver (MAJOR.MINOR.PATCH). Catalog revisions are dated. Each release lists changes by pattern.
 
+## 0.11.1 — 2026-12-09
+
+The scope statement now points TV code at the new `android/compose-tv` Foundations. No pattern changed.
+
+Foundations change in this release:
+
+- **Scope** — The Foundations summary and introduction say that code which runs only on Android TV, Google TV, or Fire TV follows the `android/compose-tv` Foundations, rather than that TV is out of scope. Code in a module that the TV build also uses must be correct on both builds, as the TV Foundations describe.
+
 ## 0.11.0 — 2026-11-10
 
 Lessons from TalkBack testing in a production Compose app. No pattern changed.

@@ -21,6 +21,7 @@ Microsoft found that AI-generated UI passes accessibility checks roughly 12% of 
 | Web / React | Published | 23 patterns + Foundations |
 | iOS / SwiftUI | Published | 13 patterns + Foundations |
 | Android / Compose | Taxonomy only | — |
+| Android / Compose TV | Published | Foundations only |
 
 Patterns are consumed three ways: bundled with the [skill](https://github.com/a11y-context/a11y-context-skills), fetched over HTTP from the live site, or retrieved through the [MCP server](https://github.com/a11y-context/accessibility-pattern-mcp). The selection logic lives in the skill; only the retrieval step changes.
 
